@@ -1,22 +1,130 @@
 * { box-sizing: border-box; }
 
+/* ============ PALETA BRĄZOWO-CZERWONO-POMARAŃCZOWA ============ */
+:root {
+  /* brązy */
+  --brown-dark: #3D2B1F;
+  --brown:      #5C4033;
+  --brown-mid:  #7B4A2F;
+  --brown-light:#8B6F47;
+
+  /* czerwienie */
+  --red-dark:   #7B241C;
+  --red:        #A93226;
+  --red-bright: #C0392B;
+
+  /* pomarańcze */
+  --orange-dark: #BA4A00;
+  --orange:      #D35400;
+  --orange-light:#E67E22;
+  --orange-pale: #F5CBA7;
+
+  /* tła i tekst */
+  --cream:       #FDF6EC;
+  --cream-dark:  #F0E0CC;
+  --border:      #D4B896;
+  --text:        #2C1810;
+  --text-muted:  #6B4423;
+}
+
+/* ============ BAZA ============ */
 body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--cream);
+  color: var(--text);
   max-width: 900px;
-  margin: 2rem auto;
-  padding: 0 1rem;
-  color: #1f2937;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
   line-height: 1.5;
 }
 
 .hidden { display: none !important; }
 
+h1 { color: var(--brown-dark); }
+h2 { color: var(--brown); }
+h3 { color: var(--brown-mid); }
+
+a { color: var(--orange-dark); }
+a:hover { color: var(--red); }
+
+/* ============ NAWIGACJA ============ */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: linear-gradient(135deg, var(--brown-dark), var(--brown));
+  color: #fff;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 8px rgba(61, 43, 31, 0.35);
+}
+
+.nav > div {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* brand zawsze po prawej */
+.nav .brand {
+  margin-left: auto;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+  color: #fff;
+  text-decoration: none;
+  padding: 0.4rem 0.6rem;
+  white-space: nowrap;
+}
+.nav .brand:hover { color: var(--orange-pale); }
+
+.nav a {
+  color: #fff;
+  text-decoration: none;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  transition: background 0.15s;
+}
+.nav a:hover { background: rgba(255,255,255,0.15); color: #fff; }
+
+/* przyciski login / rejestracja (po lewej) */
+.nav .nav-btn {
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.3);
+  font-weight: 500;
+}
+.nav .nav-btn:hover {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #fff;
+}
+
+.nav #nav-user span {
+  margin-right: 0.25rem;
+  color: var(--orange-pale);
+  font-size: 0.9rem;
+}
+
+.nav #nav-logout {
+  margin: 0;
+  background: var(--red);
+  color: #fff;
+  border: none;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.9rem;
+}
+.nav #nav-logout:hover { background: var(--red-dark); }
+
+/* ============ BOKSY / FORMULARZE ============ */
 .box {
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--border);
   padding: 1rem 1.25rem;
   margin: 1rem 0;
-  border-radius: 8px;
-  background: #fafafa;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(61, 43, 31, 0.08);
 }
 
 input, textarea, button {
@@ -25,55 +133,115 @@ input, textarea, button {
   display: block;
   width: 100%;
   font: inherit;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--border);
   border-radius: 6px;
+  background: #fff;
+  color: var(--text);
+}
+
+input:focus, textarea:focus {
+  outline: 2px solid var(--orange-light);
+  outline-offset: -1px;
+  border-color: var(--orange);
 }
 
 textarea { min-height: 90px; resize: vertical; }
 
 button {
   cursor: pointer;
-  background: #2563eb;
-  color: white;
+  background: var(--orange);
+  color: #fff;
   border: none;
+  border-radius: 6px;
+  transition: background 0.15s, transform 0.05s;
+  font-weight: 500;
+}
+button:hover { background: var(--orange-dark); }
+button:active { transform: translateY(1px); }
+
+button.inline { display: inline-block; width: auto; padding: 0.4rem 0.85rem; margin-left: 0.5rem; }
+button.small  { width: auto; padding: 0.25rem 0.7rem; font-size: 0.85rem; margin-right: 0.35rem; }
+button.danger { background: var(--red); }
+button.danger:hover { background: var(--red-dark); }
+
+a.btn {
+  display: inline-block;
+  padding: 0.45rem 0.9rem;
+  background: var(--orange);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  margin: 0.35rem 0.35rem 0.35rem 0;
+  font-weight: 500;
+}
+a.btn:hover { background: var(--orange-dark); color: #fff; }
+
+/* ============ LISTA POSTÓW — WYCENTROWANA ============ */
+#posts-section {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+#posts-section h1 {
+  text-align: center;
+  color: var(--brown-dark);
+  letter-spacing: 1px;
+}
+
+#posts-list {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.5rem 1rem;
+  box-shadow: 0 1px 4px rgba(61, 43, 31, 0.08);
+}
+
+#posts-list > p {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 1rem 0;
+}
+
+a.post-item {
+  display: block;
+  padding: 0.85rem 0.75rem;
+  border-bottom: 1px solid var(--cream-dark);
+  text-decoration: none;
+  color: inherit;
   border-radius: 6px;
   transition: background 0.15s;
 }
-button:hover { background: #1d4ed8; }
-button.inline { display: inline-block; width: auto; padding: 0.4rem 0.85rem; margin-left: 0.5rem; }
-button.small   { width: auto; padding: 0.25rem 0.7rem; font-size: 0.85rem; margin-right: 0.35rem; }
-button.danger  { background: #dc2626; }
-button.danger:hover { background: #b91c1c; }
+a.post-item:last-child { border-bottom: none; }
+a.post-item:hover { background: var(--cream); }
+a.post-item h3 { margin: 0 0 0.15rem; color: var(--orange-dark); }
+a.post-item:hover h3 { color: var(--red); }
 
-.file-label { display: block; margin: 0.5rem 0; font-size: 0.9rem; color: #4b5563; }
-.file-label input { margin-top: 0.25rem; }
+small.meta { color: var(--text-muted); font-size: 0.85rem; }
 
-.msg {
-  min-height: 1.5em;
-  margin: 0.5rem 0;
-  padding: 0.4rem 0.75rem;
-  color: #b91c1c;
-  font-weight: 500;
-}
-.msg.info { color: #15803d; }
-.msg:empty { padding: 0; }
-
-.post { border-bottom: 1px solid #f0f0f0; padding: 0.75rem 0; }
-.post h3 { margin: 0 0 0.15rem; cursor: pointer; color: #2563eb; }
-.post h3:hover { text-decoration: underline; }
-
-small.meta { color: #6b7280; font-size: 0.85rem; }
-
+/* ============ KOMENTARZE ============ */
 .comment {
-  border-left: 3px solid #cbd5e1;
-  padding: 0.5rem 0.75rem;
+  border-left: 3px solid var(--orange);
+  padding: 0.6rem 0.85rem;
   margin: 0.6rem 0;
-  background: #f8fafc;
+  background: var(--cream);
   border-radius: 0 6px 6px 0;
 }
 .comment.reply { margin-left: 1.5rem; }
 .comment p { margin: 0.35rem 0; }
+.comment-children { margin-left: 1rem; }
 
+.inline-edit, .inline-reply {
+  margin: 0.5rem 0;
+  padding: 0.6rem;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.inline-edit textarea, .inline-reply textarea { min-height: 60px; }
+.inline-edit button, .inline-reply button { display: inline-block; width: auto; margin-right: 0.35rem; }
+
+/* ============ OBRAZEK POSTU ============ */
 .post-image {
   max-width: 100%;
   max-height: 500px;
@@ -82,68 +250,39 @@ small.meta { color: #6b7280; font-size: 0.85rem; }
   display: block;
 }
 
-.actions { margin: 0.5rem 0; }
+/* ============ PLIK / HINTY / KOMUNIKATY ============ */
+.file-label {
+  display: block;
+  margin: 0.5rem 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.file-label input { margin-top: 0.25rem; }
 
 .hint {
   display: block;
   font-size: 0.8rem;
-  color: #6b7280;
+  color: var(--text-muted);
   margin: -0.1rem 0 0.5rem;
 }
 
-/* ---------- nawigacja ---------- */
-.nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.75rem 1rem;
-  background: #1f2937;
-  color: #fff;
-  border-radius: 8px;
-  margin-bottom: 1rem;
-}
-.nav a { color: #fff; text-decoration: none; margin-right: 1rem; }
-.nav a:hover { text-decoration: underline; }
-.nav .brand { font-weight: 700; font-size: 1.2rem; }
-.nav > div { display: flex; align-items: center; gap: 0.5rem; }
-.nav button { margin: 0; }
-.nav #nav-user span { margin-right: 0.5rem; }
-
-/* ---------- link jako przycisk ---------- */
-a.btn {
-  display: inline-block;
-  padding: 0.45rem 0.9rem;
-  background: #2563eb;
-  color: #fff;
-  text-decoration: none;
-  border-radius: 6px;
-  font-size: 0.9rem;
-  margin: 0.35rem 0.35rem 0.35rem 0;
-}
-a.btn:hover { background: #1d4ed8; }
-
-/* ---------- lista postów (link) ---------- */
-a.post-item {
-  display: block;
-  padding: 0.75rem 0.5rem;
-  border-bottom: 1px solid #f0f0f0;
-  text-decoration: none;
-  color: inherit;
-}
-a.post-item:hover { background: #f8fafc; }
-a.post-item h3 { margin: 0 0 0.15rem; color: #2563eb; }
-
-/* ---------- inline edycja/odpowiedź na komentarz ---------- */
-.inline-edit, .inline-reply {
+.msg {
+  min-height: 1.5em;
   margin: 0.5rem 0;
-  padding: 0.5rem;
-  background: #fff;
-  border: 1px solid #e5e7eb;
+  padding: 0.5rem 0.85rem;
+  color: var(--red-dark);
+  font-weight: 500;
   border-radius: 6px;
 }
-.inline-edit textarea, .inline-reply textarea { min-height: 60px; }
-.inline-edit button, .inline-reply button { display: inline-block; width: auto; margin-right: 0.35rem; }
+.msg:empty { padding: 0; min-height: 0; }
+.msg:not(:empty) {
+  background: #FEF3E2;
+  border-left: 4px solid var(--orange);
+}
+.msg.info { color: var(--orange-dark); }
+.msg:not(:empty).info {
+  background: #FDF0E0;
+  border-left-color: var(--orange-dark);
+}
 
-/* ---------- drobne ---------- */
-.comment-children { margin-left: 1rem; }
+.actions { margin: 0.5rem 0; }
