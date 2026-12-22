@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Nowy post{% endblock %}
+{% block page %}post-new{% endblock %}
+{% block content %}
+<div class="box">
+  <h2>Nowy post</h2>
+  <form id="new-post-form">
+    <input id="new-post-title" placeholder="Tytuł (max 200 znaków)"
+           required maxlength="200">
+    <textarea id="new-post-content" placeholder="Treść..." required></textarea>
+    <label class="file-label">
+      <span>Obrazek (opcjonalnie, obraz max 5 MB):</span>
+      <input id="new-post-image" type="file" accept="image/*">
+    </label>
+    <button type="submit">Dodaj post</button>
+    <a href="/" class="btn">Anuluj</a>
+  </form>
+</div>
+{% endblock %}

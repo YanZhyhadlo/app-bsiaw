@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Rejestracja{% endblock %}
+{% block page %}register{% endblock %}
+{% block content %}
+<div class="box">
+  <h2>Rejestracja</h2>
+  <form id="register-form">
+    <input id="register-username" placeholder="Nazwa użytkownika (3–50 znaków)"
+           autocomplete="username" required minlength="3" maxlength="50">
+    <input id="register-email" type="email" placeholder="E-mail"
+           autocomplete="email" required>
+    <input id="register-password" type="password" placeholder="Hasło"
+           autocomplete="new-password" required minlength="8">
+    <small class="hint">Hasło: min. 8 znaków, nie może być popularne (np. „password123”).</small>
+    <button type="submit">Zarejestruj</button>
+  </form>
+  <p><a href="/login">Masz konto? Zaloguj się →</a></p>
+  <p><a href="/">← Wróć na stronę główną</a></p>
+</div>
+{% endblock %}

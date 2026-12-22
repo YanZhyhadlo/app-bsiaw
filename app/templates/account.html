@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Konto{% endblock %}
+{% block page %}account{% endblock %}
+{% block content %}
+<h1>Konto</h1>
+
+<div class="box">
+  <h2>Zmień nazwę użytkownika</h2>
+  <form id="username-form">
+    <input id="acct-username" placeholder="Nowa nazwa (3–50 znaków)"
+           required minlength="3" maxlength="50" autocomplete="username">
+    <input id="acct-username-pw" type="password"
+           placeholder="Obecne hasło" required autocomplete="current-password">
+    <button type="submit">Zmień nazwę</button>
+  </form>
+</div>
+
+<div class="box">
+  <h2>Zmień hasło</h2>
+  <form id="password-form">
+    <input id="acct-current-pw" type="password"
+           placeholder="Obecne hasło" required autocomplete="current-password">
+    <input id="acct-new-pw" type="password"
+           placeholder="Nowe hasło (min. 8 znaków)" required minlength="8"
+           autocomplete="new-password">
+    <small class="hint">Po zmianie hasła nastąpi wylogowanie i konieczne będzie ponowne zalogowanie.</small>
+    <button type="submit">Zmień hasło</button>
+  </form>
+</div>
+{% endblock %}

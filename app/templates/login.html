@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Logowanie{% endblock %}
+{% block page %}login{% endblock %}
+{% block content %}
+<div class="box">
+  <h2>Logowanie</h2>
+  <form id="login-form">
+    <input id="login-username" placeholder="Nazwa użytkownika"
+           autocomplete="username" required>
+    <input id="login-password" type="password" placeholder="Hasło"
+           autocomplete="current-password" required>
+    <button type="submit">Zaloguj</button>
+  </form>
+  <p><a href="/register">Nie masz konta? Zarejestruj się →</a></p>
+  <p><a href="/">← Wróć na stronę główną</a></p>
+</div>
+{% endblock %}

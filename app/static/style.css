@@ -1,0 +1,149 @@
+* { box-sizing: border-box; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  color: #1f2937;
+  line-height: 1.5;
+}
+
+.hidden { display: none !important; }
+
+.box {
+  border: 1px solid #e5e7eb;
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  border-radius: 8px;
+  background: #fafafa;
+}
+
+input, textarea, button {
+  padding: 0.55rem 0.7rem;
+  margin: 0.3rem 0;
+  display: block;
+  width: 100%;
+  font: inherit;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+}
+
+textarea { min-height: 90px; resize: vertical; }
+
+button {
+  cursor: pointer;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  transition: background 0.15s;
+}
+button:hover { background: #1d4ed8; }
+button.inline { display: inline-block; width: auto; padding: 0.4rem 0.85rem; margin-left: 0.5rem; }
+button.small   { width: auto; padding: 0.25rem 0.7rem; font-size: 0.85rem; margin-right: 0.35rem; }
+button.danger  { background: #dc2626; }
+button.danger:hover { background: #b91c1c; }
+
+.file-label { display: block; margin: 0.5rem 0; font-size: 0.9rem; color: #4b5563; }
+.file-label input { margin-top: 0.25rem; }
+
+.msg {
+  min-height: 1.5em;
+  margin: 0.5rem 0;
+  padding: 0.4rem 0.75rem;
+  color: #b91c1c;
+  font-weight: 500;
+}
+.msg.info { color: #15803d; }
+.msg:empty { padding: 0; }
+
+.post { border-bottom: 1px solid #f0f0f0; padding: 0.75rem 0; }
+.post h3 { margin: 0 0 0.15rem; cursor: pointer; color: #2563eb; }
+.post h3:hover { text-decoration: underline; }
+
+small.meta { color: #6b7280; font-size: 0.85rem; }
+
+.comment {
+  border-left: 3px solid #cbd5e1;
+  padding: 0.5rem 0.75rem;
+  margin: 0.6rem 0;
+  background: #f8fafc;
+  border-radius: 0 6px 6px 0;
+}
+.comment.reply { margin-left: 1.5rem; }
+.comment p { margin: 0.35rem 0; }
+
+.post-image {
+  max-width: 100%;
+  max-height: 500px;
+  border-radius: 8px;
+  margin: 0.75rem 0;
+  display: block;
+}
+
+.actions { margin: 0.5rem 0; }
+
+.hint {
+  display: block;
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin: -0.1rem 0 0.5rem;
+}
+
+/* ---------- nawigacja ---------- */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background: #1f2937;
+  color: #fff;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+.nav a { color: #fff; text-decoration: none; margin-right: 1rem; }
+.nav a:hover { text-decoration: underline; }
+.nav .brand { font-weight: 700; font-size: 1.2rem; }
+.nav > div { display: flex; align-items: center; gap: 0.5rem; }
+.nav button { margin: 0; }
+.nav #nav-user span { margin-right: 0.5rem; }
+
+/* ---------- link jako przycisk ---------- */
+a.btn {
+  display: inline-block;
+  padding: 0.45rem 0.9rem;
+  background: #2563eb;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  margin: 0.35rem 0.35rem 0.35rem 0;
+}
+a.btn:hover { background: #1d4ed8; }
+
+/* ---------- lista postów (link) ---------- */
+a.post-item {
+  display: block;
+  padding: 0.75rem 0.5rem;
+  border-bottom: 1px solid #f0f0f0;
+  text-decoration: none;
+  color: inherit;
+}
+a.post-item:hover { background: #f8fafc; }
+a.post-item h3 { margin: 0 0 0.15rem; color: #2563eb; }
+
+/* ---------- inline edycja/odpowiedź na komentarz ---------- */
+.inline-edit, .inline-reply {
+  margin: 0.5rem 0;
+  padding: 0.5rem;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+}
+.inline-edit textarea, .inline-reply textarea { min-height: 60px; }
+.inline-edit button, .inline-reply button { display: inline-block; width: auto; margin-right: 0.35rem; }
+
+/* ---------- drobne ---------- */
+.comment-children { margin-left: 1rem; }

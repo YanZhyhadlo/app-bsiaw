@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Aplikacja BSiaw{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-page="{% block page %}{% endblock %}"{% block body_attrs %}{% endblock %}>
+  <nav class="nav">
+    <a href="/" class="brand">Forum</a>
+    <div id="nav-auth" class="hidden">
+      <a href="/login">Zaloguj</a>
+      <a href="/register">Rejestracja</a>
+    </div>
+    <div id="nav-user" class="hidden">
+      <span><strong id="nav-username"></strong></span>
+      <a href="/account">Konto</a>
+      <a href="/post/new">+ Nowy post</a>
+      <button id="nav-logout" class="small inline">Wyloguj</button>
+    </div>
+  </nav>
+
+  <div id="msg" class="msg"></div>
+  {% block content %}{% endblock %}
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

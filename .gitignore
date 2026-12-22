@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+*.pem
+*.ppk
+*.key
+.venv/
+venv/
+instance/
+uploads/

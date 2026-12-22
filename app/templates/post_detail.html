@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Post{% endblock %}
+{% block page %}post-detail{% endblock %}
+{% block body_attrs %} data-post-id="{{ post_id }}"{% endblock %}
+{% block content %}
+<a href="/" class="btn">← Wróć do listy</a>
+
+<article id="post-content"></article>
+
+<h2>Komentarze</h2>
+<div id="comments-list"></div>
+
+<div id="comment-form-anon" class="hidden">
+  <p><a href="/login">Zaloguj się</a>, aby dodać komentarz.</p>
+</div>
+<div id="comment-form-logged" class="hidden">
+  <textarea id="comment-text" placeholder="Napisz komentarz..."></textarea>
+  <button id="comment-submit">Dodaj komentarz</button>
+</div>
+{% endblock %}

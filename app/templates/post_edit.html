@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Edycja postu{% endblock %}
+{% block page %}post-edit{% endblock %}
+{% block body_attrs %} data-post-id="{{ post_id }}"{% endblock %}
+{% block content %}
+<a href="/post/{{ post_id }}" class="btn">← Wróć do postu</a>
+
+<div class="box">
+  <h2>Edycja postu</h2>
+  <form id="edit-form">
+    <input id="edit-title" placeholder="Tytuł (max 200 znaków)"
+           required maxlength="200">
+    <textarea id="edit-content" placeholder="Treść..." required></textarea>
+    <label class="file-label">
+      <span>Zmień obraz (opcjonalnie, obraz max 5 MB):</span>
+      <input id="edit-image" type="file" accept="image/*">
+    </label>
+    <button type="submit">Zapisz zmiany</button>
+    <a href="/post/{{ post_id }}" class="btn">Anuluj</a>
+  </form>
+</div>
+{% endblock %}
